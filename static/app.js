@@ -1,8 +1,8 @@
 $(document).ready(function(){
     $('.menu').click(function(){  
         var pg = $(this).attr('id')
-        $('a').each(function(e){ $(this).removeClass('active')});$(this).addClass('active') 
-        _openPage( pg )
+        // $('a').each(function(e){ $(this).removeClass('active')});$(this).addClass('active') 
+        // _openPage( pg )
     });
 })
 
