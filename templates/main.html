@@ -1,0 +1,17 @@
+{% include 'top.html' %} 
+
+ 
+<div class="container mt-3 mb-3" id="content">
+
+    {% for post in data %}
+        <div>
+            <h2>{{ post.title }}</h2>
+            <p>{{ post.content }}</p>
+        </div>
+        <hr>
+    {% endfor %}
+
+</div>  
+
+{% include 'bottom.html' %}
+    
