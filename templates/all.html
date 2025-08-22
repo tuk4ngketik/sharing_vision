@@ -1,44 +1,51 @@
-{% include 'top.html' %}
+{% include 'top.html' %}  
+<div class="container mt-3"> 
 
-<div class="container mt-3">
-<h1>Daftar Artikel</h1>
-<ul class="list-group list-group-flush">
-    <li class="list-group-item pb-2"> 
-    {% for artikel in artikel_paginasi.items %}
-        <li class="list-group-item pb-2">  
-            <h3><a href="{{ url_for('article') }}/{{ artikel.id }}">{{ artikel.title }}</a></h3>
-            <p>{{ artikel.content }}</p>
-        </li>
-    {% endfor %}
-</ul>
+    <div class="card p-5">
+                    
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link {{ 'active' if status == None or status == 'publish'  else '' }}" aria-current="page" href="{{url_for('article')}}?status=publish">Published</a>
+            </li>
+            <li class="nav-item"> 
+                <a class="nav-link {{ 'active' if status == 'draft' else '' }}" href="{{url_for('article')}}?status=draft">Drafts</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ 'active' if status == 'trash' else '' }}" href="{{url_for('article')}}?status=trash">Trashed</a>
+            </li> 
+        </ul>
+        <p></p>
 
-
-<nav>
-  <ul class="pagination">
-    {% if artikel_paginasi.has_prev %} 
-        <li class="page-item"> 
-             <a class="page-link" href="{{ url_for('article', page=artikel_paginasi.prev_num) }}">Prev</a>
-        </li>
-    {% endif %}
-
-    {% for p in artikel_paginasi.iter_pages() %}
-        {% if p %}
-            {% if p == artikel_paginasi.page %}   
-                    <a class="page-link active" href="#" aria-current="page">{{ p }}</a>
-                </li>
-            {% else %} 
-                <li class="page-item"><a class="page-link" href="{{ url_for('article', page=p) }}">{{ p }}</a></li>
-            {% endif %}
-        {% else %}
-            <span>...</span>
-        {% endif %}
-    {% endfor %}
-
-    {% if artikel_paginasi.has_next %} 
-         <li class="page-item"><a class="page-link menu" href="{{ url_for('article', page=artikel_paginasi.next_num) }}">Next</a></li>
-    {% endif %}
-   </ul> 
-</nav> 
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <td>Category</td><td>Title</td><td>Action</td>
+                </tr>
+            </thead> 
+            <tbody>
+                 
+            {% for artikel in status_articles %}
+                <tr>  
+                    <td>{{ artikel.category }}</td>
+                    <td>{{ artikel.title }}</td>
+                    <td> 
+                        <div class="btn-group" role="group">
+                            <a href="{{url_for('edit')}}/{{artikel.id}}" type="button" class="btn btn-outline-warning"><i class="fas fa-pen"></i></a>
+                            {% if status != 'trash' %}
+                            <a type="button" class="btn btn-outline-warning trash"
+                              id="{{artikel.id}}"  
+                              data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                                <i class="fas fa-trash"></i>
+                            </a> 
+                            {% endif %}
+                        </div> 
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table> 
+ 
+    </div>
 
 </div>
 

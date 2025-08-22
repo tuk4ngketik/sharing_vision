@@ -1,9 +1,12 @@
 {% include 'top.html' %}
 
 <div class="container mt-3">
-     
-    <h1>{{ post.title }}</h1>
+ <div class="card p-5"> 
+    <p align="right">{{ post.created_date }}</p>
+    <h3>{{ post.title }}</h3>
     <p>{{ post.content }}</p>
+ </div>
+     
     
 </div>
 {% include 'bottom.html' %}

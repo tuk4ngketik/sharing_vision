@@ -2,7 +2,7 @@
 
 <div class="container mt-3">
 <div class="card p-5"> 
-  <form action="article" method="post" id="form">  
+  <form action="{{url_for('article')}}/{{artikel.id}}"  id="form">  
     {{ form.hidden_tag() }}
 
     <ul class="list-group list-group-flush">
@@ -21,8 +21,18 @@
             <textarea  class="form-control"  name="content" id="" rows="3">{{artikel.content}}</textarea>
             <span class="text text-danger content"></span>
         </li> 
+      <li class="list-group-item mb-2"> 
+            <label for="">Status</label>
+            <select name="status" id="" class="form-control">
+              <option value="{{artikel.status}}" selected>{{artikel.status}} </option>
+              <option value="publish">Publish</option>
+              <option value="draft">Draft</option>
+            </select>
+            <span class="text-danger status"></span>
+        </li>
     </ul> 
     <p>
+        <input type="hidden" value="{{artikel.status}}" name="status" />
         <input type="submit" value="Perbaharui" id="submit" class="btn btn-primary" /> 
         <a class="btn btn-outline-primary" href="/">Batal</a>
     </p>
@@ -37,7 +47,7 @@
       e.preventDefault(); 
       var action = $(this).attr('action'); 
       var formData = new FormData($(this)[0]); 
-      _submitFrom(action, formData,  inputs,  true, true);    
+      _submitFrom("PUT" ,action, formData,  inputs,  true, true, "{{url_for('article')}}?status={{artikel.status}}");     
   }); 
 </script>
 
