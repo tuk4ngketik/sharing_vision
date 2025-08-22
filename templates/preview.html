@@ -1,0 +1,50 @@
+{% include 'top.html' %} 
+
+<div class="container mt-3"> 
+
+    <div class="card p-5"> 
+
+        <ul class="list-group list-group-flush mt-3">
+            <li class="list-group-item pb-2"> 
+            {% for artikel in artikel_paginasi.items %}
+                <li class="list-group-item pb-2">  
+                    <h3><a href="{{ url_for('preview') }}/{{ artikel.id }}">{{ artikel.category }}</a></h3>
+                    <p>{{ artikel.title }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+
+
+        <nav>
+        <ul class="pagination mt-3">
+            {% if artikel_paginasi.has_prev %} 
+                <li class="page-item"> 
+                    <a class="page-link" href="{{ url_for('preview', page=artikel_paginasi.prev_num) }}">Prev</a>
+                </li>
+            {% endif %}
+
+            {% for p in artikel_paginasi.iter_pages() %}
+                {% if p %}
+                    {% if p == artikel_paginasi.page %}   
+                            <a class="page-link active" href="#" aria-current="page">{{ p }}</a>
+                        </li>
+                    {% else %} 
+                        <li class="page-item"><a class="page-link" href="{{ url_for('preview', page=p) }}">{{ p }}</a></li>
+                    {% endif %}
+                {% else %}
+                    <span>...</span>
+                {% endif %}
+            {% endfor %}
+
+            {% if artikel_paginasi.has_next %} 
+                <li class="page-item"><a class="page-link menu" href="{{ url_for('preview', page=artikel_paginasi.next_num) }}">Next</a></li>
+            {% endif %}
+        </ul> 
+        </nav> 
+
+    </div>
+
+</div>
+
+
+{% include 'bottom.html' %}
