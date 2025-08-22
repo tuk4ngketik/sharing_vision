@@ -1,0 +1,22 @@
+<div class="m-3">  
+<form action="{{url_for('article')}}/{{ artikel.id }}" id="form"> 
+        <table class="table"> 
+            <tr><td>{{ artikel.category }}</td></tr>
+            <tr><td>{{ artikel.title }}</td></tr> 
+        </table>
+        <p align="text-center">
+            <input type="submit" class="btn btn-danger" value="Hapus">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        </p>
+    </form>
+</div>
+
+<script>
+  var inputs = [] 
+  $('#form').submit(function(e) { 
+      e.preventDefault(); 
+      var action = $(this).attr('action'); 
+      var formData = new FormData($(this)[0]); 
+      _submitFrom("DELETE" ,action, formData,  inputs,  true, true, "{{url_for('article')}}?status=trash");     
+  }); 
+</script>
