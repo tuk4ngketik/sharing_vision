@@ -1,0 +1,44 @@
+{% include 'top.html' %}
+
+<div class="container mt-3">
+<div class="card p-5"> 
+  <form action="article" method="post" id="form">  
+    {{ form.hidden_tag() }}
+
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item pb-2"> 
+            <label for="">Kategori</label>
+            <input class="form-control" name="category" value="{{artikel.category}}" />
+            <span class="text text-danger category"></span>
+        </li>
+      <li class="list-group-item pb-2"> 
+            <label for="">Judul</label>
+            <input class="form-control" name="title"  value="{{artikel.title}}"  />
+            <span class="text text-danger title"></span>
+        </li>
+      <li class="list-group-item mb-2"> 
+            <label for="">Teks</label>
+            <textarea  class="form-control"  name="content" id="" rows="3">{{artikel.content}}</textarea>
+            <span class="text text-danger content"></span>
+        </li> 
+    </ul> 
+    <p>
+        <input type="submit" value="Perbaharui" id="submit" class="btn btn-primary" /> 
+        <a class="btn btn-outline-primary" href="/">Batal</a>
+    </p>
+  </form> 
+
+</div>
+</div>
+
+<script>
+  var inputs = ['category', 'title', 'content', 'status'] 
+  $('#form').submit(function(e) { 
+      e.preventDefault(); 
+      var action = $(this).attr('action'); 
+      var formData = new FormData($(this)[0]); 
+      _submitFrom(action, formData,  inputs,  true, true);    
+  }); 
+</script>
+
+{% include 'bottom.html' %}

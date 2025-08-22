@@ -25,33 +25,46 @@ class Posts(db.Model):
 
 @app.route('/')
 def home(): 
-    title_web = 'Sharing Vision' 
-    return all() 
+    return preview() 
 
 @app.route('/article', methods=['GET', 'POST'])
 @app.route('/article/<int:post_id>', methods=['GET', 'POST'])
 def article( post_id = None ): 
     if request.method == 'GET': 
         if post_id == None :
-            return all()
+            status = request.args.get('status')
+            return all(status)
         else:
-            return detail(post_id)
-        
+            return detail(post_id) 
     if request.method == 'POST':
-        return insert()
+        return insert() 
 
+@app.route('/preview', methods=['GET'])
+def preview(): 
+    page = request.args.get('page', 1, type=int)
+    per_page = 3
+    artikel_paginasi = db.paginate(db.select(Posts).order_by(Posts.id), page=page, per_page=per_page) 
+    return render_template('preview.html', artikel_paginasi=artikel_paginasi) 
+ 
+@app.route('/edit', methods=['GET'])
+@app.route('/edit/<int:post_id>', methods=['GET'])
+def edit(post_id = None ): 
+    form = ArtikelForm() 
+    artikel = db.session.get(Posts, post_id) 
+    return render_template('edit.html', form=form, artikel=artikel )
 
 @app.route('/add')
 def add(): 
     form = ArtikelForm() 
     return render_template('add.html', form=form )
 
-def all(): 
-    print('5 artikel per halaman')  
-    page = request.args.get('page', 1, type=int)
-    per_page = 2
-    artikel_paginasi = db.paginate(db.select(Posts).order_by(Posts.id), page=page, per_page=per_page) 
-    return render_template('all.html', artikel_paginasi=artikel_paginasi)
+def all(status):   
+    print('All Posts filter by status') 
+    if(status == None  or status == '' ):
+        status ='publish'
+    query = db.select(Posts).filter_by(status=status) 
+    status_articles = db.session.execute(query).scalars().all()  
+    return render_template('all.html', status_articles=status_articles, status=status) 
 def detail(post_id):
     print('Detail')  
     article = db.session.get(Posts, post_id) 
@@ -79,11 +92,7 @@ def insert():
         return ret_json(True, 'Artikel Berhasil ditambah', [] )  
     
     return ret_json(False, 'Errors', form.errors )
-
-def edit():
-    print('edit')
-    return ret_json(False, 'Errors', [] )
-
+ 
 def hapus():
     print('Del')
     return ret_json(False, 'Errors', [] )
