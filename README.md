@@ -8,11 +8,12 @@
 * FE: jquery, Bootstrapt, SweetAlert, Fontawesome
 
 ## Instalasi
-
+* Download 
+flask db init
+flask db migrate
+flask db update
 
 ## Cara Penggunaan
- 
-
-## Kontribusi 
+flask --app app.py run 
 
 --- 
