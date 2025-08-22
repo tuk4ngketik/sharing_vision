@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{  title_web }}</title> 
+    <title>Sharing Vision Test</title> 
     <link rel="stylesheet" href="../static/bootstrap5/bootstrap.min.css">
     <link rel="stylesheet" href="../static/fontawesome-free/css/all.min.css">
     <link rel="stylesheet" href="../static/sweetalerts2/sweetalert2.min.css"> 
@@ -21,7 +21,10 @@
      <!-- Menu     -->
     <ul class="nav nav-underline">
         <li class="nav-item">
-            <a class="nav-link active menu" id="article" href="{{ url_for('article') }}">All Posts</a>
+            <a class="nav-link active menu" id="article" href="/">Preview</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link menu" id="preview" href="{{ url_for('article') }}">All Posts</a>
         </li>
         <li class="nav-item">
             <a class="nav-link menu" id="add" href="{{ url_for('add') }}">Add New</a>
