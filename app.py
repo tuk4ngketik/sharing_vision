@@ -28,7 +28,7 @@ def home():
     return preview() 
 
 @app.route('/article', methods=['GET', 'POST'])
-@app.route('/article/<int:post_id>', methods=['GET', 'POST'])
+@app.route('/article/<int:post_id>', methods=['GET', 'POST', 'PUT', 'DELETE'])
 def article( post_id = None ): 
     if request.method == 'GET': 
         if post_id == None :
@@ -38,6 +38,10 @@ def article( post_id = None ):
             return detail(post_id) 
     if request.method == 'POST':
         return insert() 
+    if request.method == 'PUT':
+        return update(post_id) 
+    if request.method == 'DELETE':
+        return hapus(post_id) 
 
 @app.route('/preview', methods=['GET'])
 def preview(): 
@@ -52,6 +56,12 @@ def edit(post_id = None ):
     form = ArtikelForm() 
     artikel = db.session.get(Posts, post_id) 
     return render_template('edit.html', form=form, artikel=artikel )
+
+@app.route('/trash/<int:post_id>', methods=['GET'])
+def trash(post_id = None ): 
+    form = ArtikelForm() 
+    artikel = db.session.get(Posts, post_id) 
+    return render_template('trash.html', form=form, artikel=artikel )
 
 @app.route('/add')
 def add(): 
@@ -90,12 +100,29 @@ def insert():
         db.session.add(new_post)
         db.session.commit()
         return ret_json(True, 'Artikel Berhasil ditambah', [] )  
-    
+    return ret_json(False, 'Errors', form.errors )
+
+def update(id):
+    print('Handle Action PUT')
+    form = ArtikelForm()  
+    article = db.session.get(Posts, id) 
+    if form.validate_on_submit():  
+        article.title = request.form.get('title')
+        article.content = request.form.get('content')
+        article.category = request.form.get('category') 
+        article.status = request.form.get('status') 
+        db.session.add(article)
+        db.session.commit()
+        return ret_json(True, 'Artikel Berhasil diperbaharui', [] )   
     return ret_json(False, 'Errors', form.errors )
  
-def hapus():
-    print('Del')
-    return ret_json(False, 'Errors', [] )
+def hapus(id):
+    print('Delete Posts') 
+    article = db.session.get(Posts, id)  
+    article.status = 'trash'
+    db.session.add(article)
+    db.session.commit()
+    return ret_json(True, 'Artikel Berhasil dihapus', [] )   
 
 
 def ret_json(status, message, data): 

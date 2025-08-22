@@ -1,16 +1,16 @@
-$(document).ready(function(){
-    $('.menu').click(function(){  
-        var pg = $(this).attr('id')
-        // $('a').each(function(e){ $(this).removeClass('active')});$(this).addClass('active') 
-        // _openPage( pg )
-    });
+$(document).ready(function(){ 
+    $('.trash').click(function(){
+      $('.modal-title').text('Hapus Artikel')
+      var id = $(this).attr('id')
+       _openModal('/trash/'+id)
+    })
 })
 
-function _submitFrom(action, formData, objInput,  _showSweet, _clearForm ){   
+function _submitFrom(method, action, formData, objInput,  _showSweet, _clearForm, _redirect=null ){   
   _clearErrs(objInput)  
    var btn_val =  $("input#submit").val(); 
-    $.ajax({
-        type: 'POST', 
+    $.ajax({ 
+        type:method, 
         url: action, 
         data: formData,
         dataType: 'JSON',
@@ -37,6 +37,9 @@ function _submitFrom(action, formData, objInput,  _showSweet, _clearForm ){
             if(_clearForm == true){
              $('form')[0].reset()  
             } 
+            if( _redirect != null){ 
+                  location.href = _redirect;  
+            }     
             _clearErrs(objInput) 
          }    
          _showErrs(objInput, data.data)  
@@ -70,6 +73,27 @@ function showSweet( msg ){
     timer: 3000
     });   
 } 
+
+// open modal
+function _openModal(_url){
+        $.ajax({
+        type: 'GET', 
+        url: _url,  
+        // dataType: 'JSON',
+        contentType: false,
+        processData: false, 
+        async: true, 
+        beforeSend: function() {
+            $('.modal-body').html('<p class="load" align=center><i class="fas fa-circle-notch fa-spin text-blue"></i></p>')
+        }, 
+        complete: function() { 
+            $("p.load").hide(); 
+        }, 
+        success: function(data){ 
+            $('.modal-body').html(data) 
+        }
+    })
+}
 
 function _openPage(_url){
         $.ajax({
